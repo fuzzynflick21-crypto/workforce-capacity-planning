@@ -1,31 +1,4 @@
-Workforce Capacity Planner
-Marketplace Operations & Market Readiness
-
-Market Assessment
-Market name
-Sample Market
-Available workers
-30
-Required shifts
-50
-Expected acceptance rate (%)
-60
-Proposed bonus per shift ($)
-20
- Analyze Market
-Sample Market - Readiness Results
-Projected Coverage
-36.0%
-Unfilled Shifts
-32
-Additional Workers Needed
-54
-Maximum Incentive Budget
-$1,000.00
-HIGH RISK - SUPPLY SHORTAGE
-Consider delaying or reducing the launch until workforce supply improves.
-
-Portfolio project by Amanda Diana Gregory
-Marketplace Operations & Workforce Leadership
-
-Created with AI-assisted development using fictional data. This model assumes one shift per available worker. Acceptance rates are estimates, not guarantees. Incentives are budgeted but their effect on acceptance is not predicted by this mode
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workforce Capacity Planner</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0f172a;color:#f8fafc;font:16px/1.5 Arial,sans-serif}main{max-width:850px;margin:auto;padding:28px 18px}h1{color:#38bdf8;margin-bottom:0}p,footer{color:#cbd5e1}section{background:#1e293b;border-radius:12px;padding:24px;margin:20px 0}label{display:block;margin:12px 0}input{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #64748b;border-radius:6px;background:#334155;color:white;font:inherit}button{width:100%;padding:14px;background:#0369a1;color:white;border:0;border-radius:8px;font:inherit;cursor:pointer}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.metric{background:#334155;padding:16px;border-radius:8px}.metric strong{display:block;color:#7dd3fc;font-size:27px}#status{padding:15px;border-radius:8px;font-weight:bold}footer{font-size:13px}</style></head><body><main><h1>Workforce Capacity Planner</h1><p>Marketplace operations | Market readiness</p><section><h2>Market assessment</h2><form id="planner"><label>Market name<input id="market" value="Sample Market" required></label><label>Available workers<input id="workers" type="number" min="0" step="1" value="30" required></label><label>Required shifts<input id="shifts" type="number" min="1" step="1" value="50" required></label><label>Expected acceptance rate (%)<input id="acceptance" type="number" min="0" max="100" step="any" value="60" required></label><label>Proposed bonus per shift ($)<input id="bonus" type="number" min="0" step="0.01" value="20" required></label><button>Analyze market</button></form></section><section aria-live="polite"><h2 id="marketTitle">Readiness results</h2><div class="grid"><div class="metric">Projected coverage<strong id="coverage"></strong></div><div class="metric">Unfilled shifts<strong id="unfilled"></strong></div><div class="metric">Additional workers needed<strong id="additional"></strong></div><div class="metric">Maximum incentive budget<strong id="budget"></strong></div></div><p id="status"></p><p id="recommendation"></p></section><footer>Portfolio project by Amanda Diana Gregory · AI-assisted development. Fictional demonstration data. Assumes one shift per available worker; acceptance is an estimate. Bonuses are budgeted, not modeled as changing acceptance. Risk thresholds are illustrative, not validated.</footer></main><script>
+const el=id=>document.getElementById(id);function calculate(){const w=el('workers').valueAsNumber,s=el('shifts').valueAsNumber,a=el('acceptance').valueAsNumber/100,b=el('bonus').valueAsNumber;const c=Math.floor(w*a),p=Math.min(100,c/s*100);el('marketTitle').textContent=el('market').value+' — Readiness results';el('coverage').textContent=p.toFixed(1)+'%';el('unfilled').textContent=Math.max(0,s-c);el('additional').textContent=a===0?'N/A':Math.max(0,Math.ceil(s/a)-w);el('budget').textContent=(s*b).toLocaleString('en-US',{style:'currency',currency:'USD'});const status=el('status');status.textContent=p>=100?'READY FOR LAUNCH':p>=80?'MODERATE RISK':'HIGH RISK — SUPPLY SHORTAGE';status.style.background=p>=100?'#166534':p>=80?'#92400e':'#991b1b';el('recommendation').textContent=p>=100?'Confirm worker availability before launch.':p>=80?'Increase targeted recruitment and evaluate incentives.':'Consider delaying or reducing the launch until supply improves.';}el('planner').addEventListener('submit',e=>{e.preventDefault();calculate()});calculate();</script></body></html>
